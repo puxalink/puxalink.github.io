@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puxa Link · Curadoria de ofertas</title>
+<meta name="description" content="Puxa Link: curadoria de ofertas da Shopee e do Mercado Livre, com histórico de preços e revisão humana.">
+<style>
+  :root { --laranja: #e8590c; --texto: #1d2430; --suave: #4a5568; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--texto); margin: 0;
+         background: #fff; line-height: 1.6; }
+  header { background: #fff4ec; padding: 56px 24px 40px; text-align: center; }
+  header h1 { font-size: 38px; margin: 0; }
+  header p { font-size: 19px; color: var(--suave); max-width: 640px; margin: 12px auto 0; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 24px 56px; }
+  h2 { font-size: 24px; margin-top: 40px; }
+  .passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; padding: 0;
+            list-style: none; }
+  .passos li { background: #f6f7f9; border-radius: 12px; padding: 18px; }
+  .passos strong { display: block; color: var(--laranja); margin-bottom: 4px; }
+  ul.lista li { margin-bottom: 6px; }
+  figure { margin: 24px 0; }
+  figure img { width: 100%; border-radius: 12px; border: 1px solid #e9ecef; }
+  figcaption { font-size: 14px; color: #868e96; margin-top: 6px; }
+  .aviso { background: #f6f7f9; border-left: 4px solid var(--laranja); padding: 14px 18px; border-radius: 6px; }
+  footer { text-align: center; font-size: 14px; color: #868e96; padding: 24px; border-top: 1px solid #e9ecef; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔗 Puxa Link</h1>
+  <p>Curadoria de ofertas da Shopee e do Mercado Livre: só divulgamos descontos que conferimos de verdade.</p>
+</header>
+<main>
+  <h2>Como funciona</h2>
+  <ol class="passos">
+    <li><strong>1. Garimpo</strong>Consulta produtos pelas APIs oficiais dos marketplaces.</li>
+    <li><strong>2. Histórico</strong>Guarda os preços ao longo do tempo para medir o desconto real, e não o "preço de" inflado.</li>
+    <li><strong>3. Curadoria</strong>Cada oferta é revisada por uma pessoa, que abre o anúncio original e confere vendedor, preço e cupom.</li>
+    <li><strong>4. Divulgação</strong>As ofertas aprovadas são compartilhadas nos nossos canais públicos.</li>
+  </ol>
+
+  <h2>Uso das APIs</h2>
+  <ul class="lista">
+    <li>Somente leitura de dados públicos de produtos: busca, preço, disponibilidade, avaliações e reputação do vendedor.</li>
+    <li>Não vende produtos, não cria nem edita anúncios e não acessa pedidos, mensagens ou dados de outros usuários.</li>
+    <li>Não faz raspagem de páginas: usa apenas as APIs oficiais.</li>
+    <li>Links de afiliado criados com as ferramentas oficiais de cada programa.</li>
+    <li>Ferramenta de uso interno, operada apenas pela própria conta.</li>
+  </ul>
+
+  <h2>O painel de curadoria</h2>
+  <figure>
+    <img src="img/painel-oferta.png" alt="Oferta aprovada no painel, com cupom, histórico de preços e mensagem pronta">
+    <figcaption>Oferta aprovada: preço com cupom, histórico de preços e mensagem com aviso de publicidade (dados de demonstração).</figcaption>
+  </figure>
+  <figure>
+    <img src="img/painel-cupons.png" alt="Aba de cupons do painel">
+    <figcaption>Cupons cadastrados a partir do painel de afiliados, com validade e regras de aplicação (dados de demonstração).</figcaption>
+  </figure>
+
+  <h2>Transparência</h2>
+  <p class="aviso">Os links divulgados pelo Puxa Link são links de afiliado: podemos receber comissão pelas compras,
+    sem custo extra para você. Toda mensagem traz esse aviso.</p>
+</main>
+<footer>Puxa Link · <a href="https://github.com/puxalink">github.com/puxalink</a></footer>
+</body>
+</html>

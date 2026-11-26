@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Puxa Link · Autorização do Mercado Livre</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f6f7f9; color: #1d2430;
+         margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+  .card { background: #fff; border-radius: 14px; padding: 28px; max-width: 520px; width: 100%;
+          box-shadow: 0 2px 14px rgba(0,0,0,.07); }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { line-height: 1.5; color: #4a5568; }
+  code { display: block; background: #f1f3f5; border-radius: 8px; padding: 14px; font-size: 15px;
+         word-break: break-all; margin: 16px 0; color: #1d2430; }
+  button { background: #e8590c; color: #fff; border: 0; border-radius: 8px; padding: 12px 18px;
+           font-size: 15px; cursor: pointer; }
+  .erro { color: #c92a2a; }
+  .nota { font-size: 13px; color: #868e96; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>🔗 Puxa Link</h1>
+  <div id="conteudo"><p>Lendo a resposta do Mercado Livre…</p></div>
+  <p class="nota">Esta página não envia nada para lugar nenhum: o código só aparece aqui, no seu navegador.
+    Ele expira em poucos minutos e não funciona sem a chave secreta da aplicação.</p>
+</main>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("code");
+  const erro = params.get("error");
+  const box = document.getElementById("conteudo");
+
+  if (code) {
+    box.innerHTML = '<p>Autorização concedida. Copie o código abaixo e cole no terminal, no ' +
+      '<strong>ml_autorizar</strong>:</p><code id="codigo"></code><button id="copiar">Copiar código</button>';
+    document.getElementById("codigo").textContent = code;
+    document.getElementById("copiar").onclick = async () => {
+      await navigator.clipboard.writeText(code);
+      document.getElementById("copiar").textContent = "Copiado ✓";
+    };
+  } else if (erro) {
+    box.innerHTML = '<p class="erro">O Mercado Livre devolveu um erro:</p><code id="codigo"></code>' +
+      '<p>Tente de novo pelo <strong>ml_autorizar</strong>.</p>';
+    document.getElementById("codigo").textContent = erro + " " + (params.get("error_description") || "");
+  } else {
+    box.innerHTML = "<p>Esta é a página de retorno da autorização do Mercado Livre usada pelo Puxa Link. " +
+      'Nenhum código foi recebido. <a href="/">Conheça o Puxa Link</a>.</p>';
+  }
+  // tira o código da barra de endereços depois de exibido
+  if (code) history.replaceState(null, "", window.location.pathname);
+</script>
+</body>
+</html>
