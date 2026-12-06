@@ -35,16 +35,26 @@
   const box = document.getElementById("conteudo");
 
   if (code) {
-    box.innerHTML = '<p>Autorização concedida. Copie o código abaixo e cole no terminal, no ' +
-      '<strong>ml_autorizar</strong>:</p><code id="codigo"></code><button id="copiar">Copiar código</button>';
+    box.innerHTML = '<p>Autorização concedida. Copie o código abaixo e cole no Apify, no actor ' +
+      '<strong>Mercado Livre – mais vendidos de casa</strong>, aba Input, campo ' +
+      '<strong>Código de autorização</strong>. Depois clique em Start.</p>' +
+      '<code id="codigo"></code><button id="copiar">Copiar código</button>' +
+      '<p>Use o código logo: ele vale por poucos minutos e só uma vez. Quando a rodada terminar, apague-o do campo.</p>';
     document.getElementById("codigo").textContent = code;
     document.getElementById("copiar").onclick = async () => {
-      await navigator.clipboard.writeText(code);
-      document.getElementById("copiar").textContent = "Copiado ✓";
+      try {
+        await navigator.clipboard.writeText(code);
+        document.getElementById("copiar").textContent = "Copiado ✓";
+      } catch (e) {
+        const r = document.createRange();
+        r.selectNodeContents(document.getElementById("codigo"));
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        document.getElementById("copiar").textContent = "Código selecionado: use Ctrl+C";
+      }
     };
   } else if (erro) {
     box.innerHTML = '<p class="erro">O Mercado Livre devolveu um erro:</p><code id="codigo"></code>' +
-      '<p>Tente de novo pelo <strong>ml_autorizar</strong>.</p>';
+      '<p>Abra o link de autorização de novo e clique em <strong>Permitir</strong>.</p>';
     document.getElementById("codigo").textContent = erro + " " + (params.get("error_description") || "");
   } else {
     box.innerHTML = "<p>Esta é a página de retorno da autorização do Mercado Livre usada pelo Puxa Link. " +
